@@ -3,8 +3,19 @@
 """
 
 Adds magnetic_ff[charge].t for t in j0, j2, j4, j6, and J.
-J should be the dipole approximation <j0> + (1 - 2/g) <j2>, according to the
-documentation for CrysFML [#Brown]_ , but that does not seem to be the case in practice.
+In the dipole approximation, J is <j0> + (2/g - 1) <j2>, where g is the
+Landé factor [#Brown]_. For example, compare the tabulated Nd3+ form factor
+with the dipole approximation at Q = 2 inverse angstroms:
+
+.. doctest::
+
+    >>> from periodictable import Nd
+    >>> ff = Nd.magnetic_ff[3]
+    >>> g = 8/11
+    >>> print("%.3f" % ff.J_Q(2))
+    0.937
+    >>> print("%.3f" % (ff.j0_Q(2) + (2/g - 1) * ff.j2_Q(2)))
+    0.938
 
 
 .. [#Brown] Brown. P. J. (Section 4.4.5) International Tables for Crystallography
