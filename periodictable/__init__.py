@@ -281,7 +281,7 @@ del _load_emission_lines
 
 def _load_magnetic_ff():
     """
-    Magnetic Form Fators. These values are directly from CrysFML.
+    Magnetic Form Factors. These values are directly from CrysFML.
 
     Reference:
         *Brown. P. J.(Section 4.4.5)
