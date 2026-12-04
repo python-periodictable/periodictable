@@ -24,7 +24,7 @@ except Gd\ $^{3+}$ which starts to diverge at $Q$ = 2/Ang.
 Note that $J(Q)$ for Nd\ $^{2+}$ exceeds one at low $Q$ for the tabulated coefficients.
 For all other tabulated $J(Q)$ form factors the value approaches one at low $Q$.
 
-For transition metals, crystalline effects may be stronger (Lovesey, 1987):
+For transition metals, crystalline effects may be stronger (Lovesey, 1984):
 
     Some magnetic ions that would have no orbital momentum because of
     quenching by the crystalline field are found in some cases to have
@@ -39,7 +39,7 @@ The resulting equation is slightly different:
 
 .. math::
 
-    \langle j_o(Q) \rangle + (1 - 2/g)\langle j_2(Q) \rangle
+    \langle j_0(Q) \rangle + (1 - 2/g)\langle j_2(Q) \rangle
 
 where $g$ is the effective gyromagnetic ratio.
 
