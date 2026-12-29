@@ -4,8 +4,8 @@ r"""
 Adds magnetic form factors for j0, j2, j4 and j6 to individual ions.
 
 Form factor ff is accessed as element.magnetic_ff[charge].ff(Q), with ff(Q)
-approximated as a sum of exponential functions.
-The tabulated coefficients were extracted from CrysFML.
+approximated as a sum of exponential functions. The tabulated coefficients were
+extracted from CrysFML.
 
 CrysFML includes coefficients for the dipole approximation $J(Q)$ for $O^+$
 and some rare earth ions. If magnetic_ff does not have the attribute "J"
@@ -20,20 +20,20 @@ For rare earth ions, you can use the Landé $g$-factor to estimate $J(Q)$:
 
 For the rare earth ions with coefficients defined, $J(Q)$ computed from $g_J$
 mostly matches that computed from the coefficients up to about $Q$ = 20/Ang,
-except Gd\ $^{3+}$ which starts to diverge at $Q$ = 2/Ang.
-Note that $J(Q)$ for Nd\ $^{2+}$ exceeds one at low $Q$ for the tabulated coefficients.
-For all other tabulated $J(Q)$ form factors the value approaches one at low $Q$.
+except Gd\ $^{3+}$ which starts to diverge at $Q$ = 2/Ang. Note that $J(Q)$ for
+Nd\ $^{2+}$ exceeds one at low $Q$ for the tabulated coefficients. For all other
+tabulated $J(Q)$ form factors the value approaches one at low $Q$.
 
 For transition metals, crystalline effects may be stronger (Lovesey, 1984):
 
-    Some magnetic ions that would have no orbital momentum because of
-    quenching by the crystalline field are found in some cases to have
-    gyromagnetic ratios $g$ that differ from the spin-only value $g = 2$,
-    i.e. they have a finite orbital angular momentum. This arises because
-    of the action of spin-orbit coupling, which, by mixing excited states
-    into the ground state, aligns some orbital moment parallel or antiparallel
-    to the spin. For these ions, by definition of the $g$ value within the
-    ground state manifold, ${\bf \hat L}$ may be replaced by $(g-2){\bf \hat S}$.
+    Some magnetic ions that would have no orbital momentum because of quenching
+    by the crystalline field are found in some cases to have gyromagnetic ratios
+    $g$ that differ from the spin-only value $g = 2$, i.e. they have a finite
+    orbital angular momentum. This arises because of the action of spin-orbit
+    coupling, which, by mixing excited states into the ground state, aligns some
+    orbital moment parallel or antiparallel to the spin. For these ions, by
+    definition of the $g$ value within the ground state manifold, ${\bf \hat L}$
+    may be replaced by $(g-2){\bf \hat S}$.
 
 The resulting equation is slightly different:
 
@@ -46,7 +46,7 @@ where $g$ is the effective gyromagnetic ratio.
 **Updates:**
 
 * 2010-06-05 Initial table extracted from CrysFML
-* 2026-12-02 Update tables git:bae7eaebc8c01db1a8a67913a48a6d02b64d4089
+* 2026-12-02 Updated table from git:bae7eaebc8c01db1a8a67913a48a6d02b64d4089
    | added Mn5+ j0/j2/j4; Pr3+ j2/j4/j6; Re6+ j0
    | updated Dy3+ J
 
@@ -63,7 +63,7 @@ where $g$ is the effective gyromagnetic ratio.
 #. Rodriguez-Carvajal, Juan , and Javier González-Platas. (2003)
     "Crystallographic Fortran 90 Modules Library (CrysFML): a simple toolbox for crystallographic computing programs."
     IUCr Computing Commission Newsletter 1 (2003): 50-58.
-    https://code.ill.fr/scientific-software/CrysFML2008
+    GitLab https://code.ill.fr/scientific-software/CrysFML2008
 """
 
 # Note: CrysFML2008 is licensed under LGPL. However, we are only extracting the
@@ -113,8 +113,7 @@ class MagneticFormFactor:
 
     The form factor is defined by a sum of exponential functions, with
     coefficients (A, a, B, b, C, c, D) tabulated separately for each ion.
-    For j0 and J form factors from the
-    corresponding coefficients::
+    Form factors *j0* and *J* are computed as follows::
 
         s = q^2 / 16 pi^2
         ff = A exp(-a s^2) + B exp(-b s^2) + C exp(-c s^2) + D
