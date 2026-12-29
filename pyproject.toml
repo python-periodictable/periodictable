@@ -43,7 +43,7 @@
     repository = "https://github.com/python-periodictable/periodictable"
 
 [build-system]
-    requires = ["setuptools", "wheel"]
+    requires = ["setuptools>=77.0", "wheel"]
     build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
