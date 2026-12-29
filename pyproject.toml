@@ -6,7 +6,8 @@
     authors = [
         { name = "Paul Kienzle", email = "paul.kienzle@nist.gov" },
     ]
-    license = { file = "LICENSE.txt" }
+    license = "BSD-3-Clause"
+    license-files = ["LICENSE.txt"]
     dependencies = [
         "pyparsing>=3.0.0", "numpy",
     ]
@@ -15,7 +16,6 @@
         "Development Status :: 5 - Production/Stable",
         "Environment :: Console",
         "Intended Audience :: Science/Research",
-        "License :: Public Domain",
         "Operating System :: OS Independent",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
@@ -43,14 +43,28 @@
     repository = "https://github.com/python-periodictable/periodictable"
 
 [build-system]
-    requires = ["setuptools", "wheel"]
+    requires = ["setuptools>=77.0", "wheel"]
     build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+    include-package-data = false
 
 [tool.setuptools.dynamic]
     version = { attr = "periodictable.__version__" }
 
-[tool.setuptools]
-    packages = ["periodictable"]
+[tool.setuptools.packages.find]
+    where = ["."]
+    exclude = ["periodictable.xsf"]
+    include = ["periodictable*"]
+    namespaces = true
+
+[tool.setuptools.package-data]
+    periodictable = [
+        "py.typed",
+        "f0_WaasKirf.dat",
+        "activation.dat",
+        "xsf/*",
+    ]
 
 [tool.pytest.ini_options]
     # mypy doesn't work on the wheel tests, so these options are repeated in
