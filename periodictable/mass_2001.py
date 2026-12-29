@@ -41,7 +41,7 @@ http://physics.nist.gov/PhysRefData/Compositions/
 Neutron mass from NIST Reference on Constants, Units, and Uncertainty
 http://physics.nist.gov/cuu/index.html
 
-.. rubric: References
+.. rubric:: References
 
 .. [#Coursey] Coursey. J. S., Schwab. D. J., and Dragoset. R. A., NIST,
        Physics Laboratory, Office of Electronic Commerce in Scientific
