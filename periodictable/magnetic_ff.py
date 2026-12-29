@@ -60,7 +60,7 @@ where $g$ is the effective gyromagnetic ratio.
     *Theory of neutron scattering from condensed matter.*
     Vol. 2. *Polarization effects and magnetic scattering.*
     The International Series of Monographs on Physics No. 72. Oxford Univ. Press.
-#. Rodriguez-Carvajal, Juan , and Javier González-Platas. (2003)
+#. Rodriguez-Carvajal, Juan, and Javier González-Platas. (2003)
     "Crystallographic Fortran 90 Modules Library (CrysFML): a simple toolbox for crystallographic computing programs."
     IUCr Computing Commission Newsletter 1 (2003): 50-58.
     GitLab https://code.ill.fr/scientific-software/CrysFML2008
