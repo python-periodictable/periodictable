@@ -2375,8 +2375,11 @@ def bp_bm_bi_comparison_table(table=None, tol=None):
                 if not iso.neutron.has_sld():
                     continue
 
+                # Since has_sld() is True, b_c is not None and we can cast to float. For
+                # energy dependent isotopes, this is the b_c for the tabulated wavelength,
+                # so it will not be an array.
+                b_coh = cast(float, iso.neutron.b_c)
                 bp, bm = iso.neutron.bp, iso.neutron.bm
-                b_coh = iso.neutron.b_c
                 # The following doesn't work in practice because b_inc may be negative.
                 # Since this code is only for crosscheck and this only affects isotopes
                 # that don't have b+ and b- defined we won't worry too much about
