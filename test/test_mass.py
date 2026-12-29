@@ -16,6 +16,11 @@ def test():
     assert abs(periodictable.Pb[209].abundance - Pb_209_abundance) < 1e-14
     assert periodictable.Pb.mass == Pb_mass
 
+    # Uranium is the last element in the abundance table.
+    # Values from https://www.ciaaw.org/isotopic-abundances.htm
+    for isotope, value in ((234, 0.0054), (235, 0.7204), (238, 99.2742)):
+        assert abs(periodictable.U[isotope].abundance - value) < 1e-10
+
     # Check abundance totals to 0% or 100%
     for el in periodictable.elements:
         abundance=0

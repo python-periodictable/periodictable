@@ -149,7 +149,8 @@ def init(table: PeriodicTable, reload: bool=False) -> None:
     # Note: tables modified for Pb, Ar, and N to use 2013 values
     z = 0
     value: dict[int, tuple[float, float]] = {}
-    for line in isotope_abundance.split('\n'):
+    # An element is stored when the next one starts, so end with a dummy line to store U.
+    for line in isotope_abundance.split('\n') + ['0']:
         #print(line)
         # New element
         if line[0] not in ' \t':
