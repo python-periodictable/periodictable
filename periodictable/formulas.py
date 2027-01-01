@@ -377,7 +377,8 @@ class Formula:
 
         Convert the formula to a formula in Hill notation.  Carbon appears
         first followed by hydrogen then the remaining elements in alphabetical
-        order.
+        order.  A formula without carbon lists every element in alphabetical
+        order, hydrogen included, so HCl becomes ClH.
         """
         return formula(self.atoms)
 
@@ -1076,16 +1077,22 @@ def _change_table(seq, table: PeriodicTable):
     return tuple((count, _change_table(fragment, table))
                  for count, fragment in seq)
 
-def _hill_key(a: Atom) -> str:
-    return "".join((("0" if a.symbol in ("C", "H") else "1"),
+def _hill_key(a: Atom, carbon: bool=True) -> str:
+    # C and H only lead the formula when it contains carbon.
+    return "".join((("0" if carbon and a.symbol in ("C", "H") else "1"),
                     a.symbol,
                     "%4d"%(cast(Isotope, a).isotope if isisotope(a) else 0)))
 
 def _convert_to_hill_notation(atoms: dict[Atom, float]) -> Structure:
     """
     Return elements listed in standard order.
+
+    Carbon comes first, then hydrogen, then the other elements by symbol.
+    Without carbon every element is sorted by symbol, hydrogen included.
     """
-    return tuple((atoms[el], el) for el in sorted(atoms.keys(), key=_hill_key))
+    carbon = any(el.symbol == "C" for el in atoms)
+    return tuple((atoms[el], el)
+                 for el in sorted(atoms.keys(), key=lambda el: _hill_key(el, carbon)))
 
 def _str_one_atom(fragment: Atom) -> str:
     # Normal isotope string form is #-Yy, but we want Yy[#]
