@@ -222,6 +222,22 @@ def test():
         formula('30%vol CCl4@1.2 //10% aa:RE-LE EL @1.8 // H2O@1'),
         formula('30%vol CCl4@1.2 //10% C33H42H[1]13N9O13 @1.8 // H2O@1'))
 
+def test_hill():
+    # With carbon: C first, then H, then the other elements by symbol.
+    assert str(formula("NaHCO3").hill) == "CHNaO3"
+    assert str(formula("CH3I").hill) == "CH3I"
+    assert str(formula("CD3Br").hill) == "CBrD3"
+
+    # Without carbon: every element by symbol, hydrogen included.
+    assert str(formula("HCl").hill) == "ClH"
+    assert str(formula("Ca(OH)2").hill) == "CaH2O2"
+    assert str(formula("SiH2BrCl").hill) == "BrClH2Si"
+    assert str(formula("H2SO4").hill) == "H2O4S"
+    assert str(formula("HDO").hill) == "DHO"
+
+    # A formula built from atom counts uses the same order.
+    assert str(formula({H: 2, Ca: 1, O: 2})) == "CaH2O2"
+
 def check_mass(f1, mass, tol=1e-14):
     """Check that the total mass of f1 is as expected."""
     assert abs(f1.total_mass - mass) < mass*tol
