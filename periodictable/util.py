@@ -11,9 +11,11 @@ def parse_uncertainty(s: str) -> tuple[float, float]|tuple[None, None]:
 
     Format is val, val(unc), [nominal] or [low,high].
 
-    The val(unc) form is like 23.0035(12), but also 23(1), 23.0(1.0), or 
-    maybe even 23(1.0). This parser does not handle exponential notation
-    such as 1.032(4)E10
+    The val(unc) form is like 23.0035(12), but also 23(1), 23.0(1.0), or
+    maybe even 23(1.0). The uncertainty digits are aligned with the last
+    digit of the value, so they can extend into the integer part, as in
+    23.0(12) for 23.0 +/- 1.2. This parser does not handle exponential
+    notation such as 1.032(4)E10
 
     The nominal form has zero uncertainty, as does a bare value.
 
@@ -42,12 +44,16 @@ def parse_uncertainty(s: str) -> tuple[float, float]|tuple[None, None]:
     if len(parts) > 1:
         # Split the value and uncertainty.
         value, unc = parts[0], parts[1].split(')')[0]
-        # Count digits after the decimal for value and produce
-        # 0.00...0{unc} with the right number of zeros.
-        # e.g., 23.0035(12) but not 23(1) or 23.0(1.0) or 23(1.0)
-        if '.' not in unc and '.' in value:
-            zeros = len(value.split('.')[1]) - len(unc)
-            unc = f"0.{'0' * zeros}{unc}"
+        # The uncertainty digits are aligned with the last digit of the
+        # value, so scale them by the number of decimal places in the
+        # value.  This also handles uncertainty digits extending into
+        # the integer part, e.g. 23.0(12) is 23.0 +/- 1.2, whereas
+        # building "0.00...0{unc}" would give 0.12 for that input.
+        # An uncertainty with its own decimal point, e.g. 23.0(1.0),
+        # is already in absolute units.
+        if '.' not in unc:
+            decimals = len(value.partition('.')[2])
+            return float(value), int(unc)/10**decimals
         return float(value), float(unc)
 
     # Plain value with no uncertainty
